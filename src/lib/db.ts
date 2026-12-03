@@ -32,43 +32,36 @@ function open(): Database.Database {
   return db;
 }
 
+function presetState(p: ImageOptions["presets"][number]): BuilderState {
+  return p.mode === "edit"
+    ? { mode: "edit", editType: p.editType, fields: p.fields ?? {}, preserve: p.preserve ?? [], selections: {}, custom: {} }
+    : { mode: "create", selections: p.selections ?? {}, custom: p.custom ?? {} };
+}
+
+// Presets are read-only, so the JSON file is the source of truth: insert missing ones,
+// refresh changed ones, and keep their prompt text in step with the assembly rules.
 function seedPresets(db: Database.Database) {
-  const { n } = db
-    .prepare("SELECT COUNT(*) AS n FROM prompts WHERE source = 'preset'")
-    .get() as { n: number };
   const now = new Date().toISOString();
-  if (n === 0) {
-    const insert = db.prepare(
-      `INSERT INTO prompts (name, category, mode, source, state_json, prompt_text, favorite, created_at, updated_at)
-       VALUES (?, 'image', ?, 'preset', ?, '', 0, ?, ?)`
-    );
-    const tx = db.transaction(() => {
-      for (const p of (options as unknown as ImageOptions).presets) {
-        const state: BuilderState =
-          p.mode === "edit"
-            ? {
-                mode: "edit",
-                editType: p.editType,
-                fields: p.fields ?? {},
-                preserve: p.preserve ?? [],
-                selections: {},
-                custom: {},
-              }
-            : { mode: "create", selections: p.selections ?? {}, custom: p.custom ?? {} };
-        insert.run(p.name, p.mode, JSON.stringify(state), now, now);
-      }
-    });
-    tx();
-  }
-  // Presets are read-only, so keep their text in step with the assembly rules on every start.
-  const rows = db
-    .prepare("SELECT id, state_json, prompt_text FROM prompts WHERE source = 'preset'")
-    .all() as { id: number; state_json: string; prompt_text: string }[];
-  const upd = db.prepare("UPDATE prompts SET prompt_text = ? WHERE id = ?");
-  for (const r of rows) {
-    const text = assemble(JSON.parse(r.state_json));
-    if (text !== r.prompt_text) upd.run(text, r.id);
-  }
+  const existing = new Map(
+    (db.prepare("SELECT id, name, state_json, prompt_text FROM prompts WHERE source = 'preset'").all() as {
+      id: number; name: string; state_json: string; prompt_text: string;
+    }[]).map((r) => [r.name, r])
+  );
+  const insert = db.prepare(
+    `INSERT INTO prompts (name, category, mode, source, state_json, prompt_text, favorite, created_at, updated_at)
+     VALUES (?, 'image', ?, 'preset', ?, ?, 0, ?, ?)`
+  );
+  const update = db.prepare("UPDATE prompts SET state_json = ?, prompt_text = ?, updated_at = ? WHERE id = ?");
+  db.transaction(() => {
+    for (const p of (options as unknown as ImageOptions).presets) {
+      const state = presetState(p);
+      const stateJson = JSON.stringify(state);
+      const text = assemble(state);
+      const row = existing.get(p.name);
+      if (!row) insert.run(p.name, p.mode, stateJson, text, now, now);
+      else if (row.state_json !== stateJson || row.prompt_text !== text) update.run(stateJson, text, now, row.id);
+    }
+  })();
 }
 
 export function getDb(): Database.Database {
