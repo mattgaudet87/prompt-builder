@@ -1,0 +1,1542 @@
+{
+  "version": 1,
+  "source": "Prompt Builder - Options (Google Sheet)",
+  "create": {
+    "starter": "Generate an image of",
+    "sections": [
+      {
+        "id": "subject",
+        "label": "Subject",
+        "order": 1,
+        "required": true,
+        "customLabel": "Describe the subject (required)",
+        "customPlaceholder": "e.g. a grey wolf, a man in his 30s with a short beard",
+        "groups": [
+          {
+            "id": "subjectType",
+            "label": "Subject type",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Person",
+              "Group of people",
+              "Animal",
+              "Product",
+              "Food",
+              "Vehicle",
+              "Building / architecture",
+              "Landscape",
+              "Object",
+              "Character / creature",
+              "Logo / icon"
+            ]
+          },
+          {
+            "id": "age",
+            "label": "Age range",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Baby",
+              "Child",
+              "Teenager",
+              "Young adult (20s)",
+              "Adult (30s)",
+              "Middle-aged (40s to 50s)",
+              "Senior (60+)"
+            ],
+            "showWhen": {
+              "group": "subjectType",
+              "in": [
+                "Person",
+                "Group of people"
+              ]
+            }
+          },
+          {
+            "id": "gender",
+            "label": "Gender",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Man",
+              "Woman",
+              "Not specified"
+            ],
+            "showWhen": {
+              "group": "subjectType",
+              "in": [
+                "Person",
+                "Group of people"
+              ]
+            }
+          },
+          {
+            "id": "build",
+            "label": "Build",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Slim",
+              "Average",
+              "Athletic",
+              "Muscular",
+              "Curvy",
+              "Heavyset",
+              "Tall",
+              "Short"
+            ],
+            "showWhen": {
+              "group": "subjectType",
+              "in": [
+                "Person",
+                "Group of people"
+              ]
+            }
+          },
+          {
+            "id": "hair",
+            "label": "Hair",
+            "multi": true,
+            "more": false,
+            "options": [
+              "Short hair",
+              "Medium length hair",
+              "Long hair",
+              "Curly hair",
+              "Wavy hair",
+              "Straight hair",
+              "Buzz cut",
+              "Bald",
+              "Ponytail",
+              "Bun",
+              "Braids",
+              "Full beard",
+              "Stubble",
+              "Clean shaven"
+            ],
+            "showWhen": {
+              "group": "subjectType",
+              "in": [
+                "Person",
+                "Group of people"
+              ]
+            },
+            "max": 3
+          },
+          {
+            "id": "clothing",
+            "label": "Clothing",
+            "multi": false,
+            "more": false,
+            "options": [
+              "T-shirt and jeans",
+              "Hoodie",
+              "Business suit",
+              "Blazer, smart casual",
+              "Flannel shirt",
+              "Athletic wear",
+              "Winter jacket",
+              "Dress",
+              "Streetwear",
+              "Workwear",
+              "Formal evening wear",
+              "Uniform"
+            ],
+            "showWhen": {
+              "group": "subjectType",
+              "in": [
+                "Person",
+                "Group of people"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "pose",
+        "label": "Action / Pose",
+        "order": 2,
+        "showWhen": {
+          "group": "subjectType",
+          "in": [
+            "Person",
+            "Group of people",
+            "Animal",
+            "Character / creature"
+          ]
+        },
+        "customLabel": "Describe the action (optional)",
+        "customPlaceholder": "e.g. howling on a rocky ledge",
+        "groups": [
+          {
+            "id": "position",
+            "label": "Position",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Standing",
+              "Sitting",
+              "Kneeling",
+              "Crouching",
+              "Lying down",
+              "Leaning",
+              "Walking",
+              "Running",
+              "Jumping",
+              "Reclining",
+              "Dancing",
+              "Climbing"
+            ]
+          },
+          {
+            "id": "orientation",
+            "label": "Orientation",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Facing the camera",
+              "3/4 turn",
+              "Profile (side)",
+              "Back to the camera",
+              "Turned away",
+              "Turned away, looking back"
+            ]
+          },
+          {
+            "id": "gaze",
+            "label": "Gaze",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Looking into the camera",
+              "Looking off camera left",
+              "Looking off camera right",
+              "Looking up",
+              "Looking down",
+              "Looking at something",
+              "Eyes closed",
+              "Looking at another person",
+              "Soft, unfocused stare"
+            ]
+          },
+          {
+            "id": "armsHands",
+            "label": "Arms / hands",
+            "multi": true,
+            "more": false,
+            "options": [
+              "Arms crossed",
+              "Hands in pockets",
+              "Hands on hips",
+              "Holding something",
+              "Gesturing",
+              "Touching the face",
+              "Touching hair",
+              "Arms at the sides",
+              "Arms raised",
+              "Hands clasped",
+              "Hand on chin",
+              "Hand over the heart",
+              "Pointing at the camera",
+              "Pointing off-frame",
+              "Waving",
+              "Thumbs up",
+              "Adjusting jacket or cuff",
+              "Holding a coffee cup",
+              "Holding a phone",
+              "Holding a microphone",
+              "Talking with hands"
+            ],
+            "max": 2
+          },
+          {
+            "id": "expression",
+            "label": "Expression",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Confident, slight smile",
+              "Big genuine smile",
+              "Serious, focused",
+              "Laughing",
+              "Surprised",
+              "Thoughtful",
+              "Determined",
+              "Relaxed and calm",
+              "Shocked (thumbnail-style)",
+              "Neutral"
+            ]
+          },
+          {
+            "id": "posture",
+            "label": "Posture",
+            "multi": false,
+            "more": true,
+            "options": [
+              "Upright and tall",
+              "Relaxed",
+              "Slouched",
+              "Leaning forward",
+              "Leaning backward",
+              "Hunched",
+              "Arched"
+            ]
+          },
+          {
+            "id": "head",
+            "label": "Head",
+            "multi": false,
+            "more": true,
+            "options": [
+              "Head level",
+              "Head tilted to the side",
+              "Chin up",
+              "Chin down",
+              "Looking back over the shoulder",
+              "Head turned to the side",
+              "Head resting on hand"
+            ]
+          },
+          {
+            "id": "legsFeet",
+            "label": "Legs / feet",
+            "multi": false,
+            "more": true,
+            "options": [
+              "Feet together",
+              "Wide stance",
+              "Weight on one leg",
+              "Legs crossed",
+              "One knee up",
+              "Mid step",
+              "Feet shoulder-width apart",
+              "Ankles crossed",
+              "One foot up against a wall",
+              "Knees pulled to chest"
+            ]
+          },
+          {
+            "id": "interaction",
+            "label": "Interaction",
+            "multi": false,
+            "more": true,
+            "options": [
+              "Leaning on a wall",
+              "Leaning on a railing",
+              "Sitting on steps",
+              "Sitting on the edge of a desk",
+              "Resting on a car",
+              "Using a laptop",
+              "Behind a podcast mic",
+              "Holding a camera",
+              "Holding an umbrella",
+              "Hand on someone's shoulder",
+              "Arms around each other",
+              "Shaking hands"
+            ]
+          },
+          {
+            "id": "energy",
+            "label": "Energy",
+            "multi": false,
+            "more": true,
+            "options": [
+              "Still and posed",
+              "Candid, natural",
+              "Caught mid-movement",
+              "Motion blur on movement"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "setting",
+        "label": "Setting",
+        "order": 3,
+        "customLabel": "Describe the setting (optional)",
+        "customPlaceholder": "e.g. a snowy Rocky Mountain ridge",
+        "groups": [
+          {
+            "id": "location",
+            "label": "Location",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Studio",
+              "Modern living room",
+              "Cozy cabin interior",
+              "Kitchen",
+              "Bedroom",
+              "Rooftop terrace",
+              "Brick alleyway",
+              "Subway platform",
+              "Parking garage",
+              "Neon-lit street",
+              "Café patio",
+              "Pine forest",
+              "Mountain peak",
+              "Lake shore",
+              "Ocean beach",
+              "Desert",
+              "Meadow",
+              "Waterfall",
+              "Snowy landscape",
+              "Vineyard",
+              "Hiking trail",
+              "Busy city street",
+              "Quiet side street",
+              "Downtown skyline",
+              "Home office",
+              "Front porch",
+              "Backyard",
+              "Modern open office",
+              "Glass-walled boardroom",
+              "Co-working space",
+              "Warehouse",
+              "Workshop / garage",
+              "Podcast studio",
+              "Video production set",
+              "Conference stage",
+              "Backstage",
+              "Recording studio",
+              "Coffee shop",
+              "Upscale restaurant",
+              "Cocktail bar",
+              "Diner",
+              "Hotel lobby",
+              "Farmers market",
+              "Gym",
+              "Church interior",
+              "Concert crowd",
+              "Sports arena",
+              "Futuristic city",
+              "Space station interior",
+              "Enchanted forest",
+              "Medieval castle",
+              "Underwater",
+              "Surreal dreamscape"
+            ]
+          },
+          {
+            "id": "timeOfDay",
+            "label": "Time of day",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Sunrise",
+              "Morning",
+              "Midday",
+              "Late afternoon",
+              "Golden hour",
+              "Dusk",
+              "Blue hour",
+              "Night",
+              "Midnight"
+            ]
+          },
+          {
+            "id": "weatherSeason",
+            "label": "Weather / season",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Clear sky",
+              "Overcast",
+              "Light rain",
+              "Heavy rain",
+              "After rain (wet, reflective ground)",
+              "Fog / mist",
+              "Snowfall",
+              "Stormy",
+              "Spring blossoms",
+              "Summer",
+              "Autumn leaves",
+              "Winter"
+            ]
+          },
+          {
+            "id": "backgroundFocus",
+            "label": "Background focus",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Detailed",
+              "Out of focus",
+              "Softly blurred",
+              "Plain / minimal"
+            ]
+          },
+          {
+            "id": "backgroundDetails",
+            "label": "Background details",
+            "multi": true,
+            "more": true,
+            "options": [
+              "Black backdrop",
+              "White backdrop",
+              "Textured canvas backdrop",
+              "Colored backdrop",
+              "Gradient backdrop",
+              "Practical lights",
+              "Plants",
+              "Bookshelf",
+              "Exposed brick",
+              "Hanging Edison bulbs",
+              "String lights",
+              "Large windows",
+              "City view through windows",
+              "Neon signs",
+              "Wood paneling",
+              "Art on the walls",
+              "Candles",
+              "Light haze / smoke"
+            ],
+            "max": 3
+          },
+          {
+            "id": "crowdLevel",
+            "label": "Crowd level",
+            "multi": false,
+            "more": true,
+            "options": [
+              "Empty",
+              "A few people in the background",
+              "Busy",
+              "Packed"
+            ]
+          },
+          {
+            "id": "era",
+            "label": "Era / time period",
+            "multi": false,
+            "more": true,
+            "options": [
+              "Present day",
+              "1950s",
+              "1970s",
+              "1980s",
+              "1990s",
+              "Victorian",
+              "Medieval",
+              "Ancient",
+              "Futuristic"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "style",
+        "label": "Style / Medium",
+        "order": 4,
+        "oneAcrossGroups": true,
+        "customLabel": "Custom style (optional)",
+        "customPlaceholder": "e.g. 1970s sci-fi paperback cover",
+        "groups": [
+          {
+            "id": "photography",
+            "label": "Photography",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Cinematic photograph",
+              "Portrait photography",
+              "Editorial / magazine photograph",
+              "Documentary / candid photograph",
+              "Street photography",
+              "Product photography",
+              "Fashion photography",
+              "Film photography (35mm)",
+              "Polaroid photo",
+              "Black and white photograph"
+            ]
+          },
+          {
+            "id": "art",
+            "label": "Art & illustration",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Oil painting",
+              "Watercolor",
+              "Pencil sketch",
+              "Charcoal drawing",
+              "Ink illustration",
+              "Flat vector illustration",
+              "Comic book art",
+              "Anime",
+              "Children's book illustration",
+              "Impressionist painting"
+            ]
+          },
+          {
+            "id": "digital3d",
+            "label": "3D & digital",
+            "multi": false,
+            "more": false,
+            "options": [
+              "3D render",
+              "Stylized 3D animation",
+              "Claymation",
+              "Pixel art",
+              "Low poly",
+              "Isometric illustration",
+              "Hyperrealistic CGI",
+              "Video game concept art"
+            ]
+          },
+          {
+            "id": "design",
+            "label": "Design & graphic",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Minimalist poster",
+              "Retro poster",
+              "Infographic",
+              "Flat icon",
+              "Sticker",
+              "Line art",
+              "Collage",
+              "Paper cutout"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "composition",
+        "label": "Composition / Framing",
+        "order": 5,
+        "customLabel": "Custom framing (optional)",
+        "customPlaceholder": "",
+        "groups": [
+          {
+            "id": "shotType",
+            "label": "Shot type",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Extreme close-up",
+              "Close-up",
+              "Medium close-up",
+              "Medium shot (waist up)",
+              "Cowboy shot (mid-thigh up)",
+              "Full body",
+              "Wide shot",
+              "Extreme wide shot",
+              "Over the shoulder",
+              "Point of view (POV)",
+              "Two-shot",
+              "Macro",
+              "Flat lay"
+            ]
+          },
+          {
+            "id": "cameraAngle",
+            "label": "Camera angle",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Eye level",
+              "Low angle",
+              "High angle",
+              "Overhead / bird's eye view",
+              "Worm's eye view",
+              "Dutch angle (tilted)",
+              "Aerial / drone view"
+            ]
+          },
+          {
+            "id": "placement",
+            "label": "Placement",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Centered",
+              "Rule of thirds, subject on the left",
+              "Rule of thirds, subject on the right",
+              "Symmetrical",
+              "Leading lines",
+              "Framed through a doorway or window",
+              "Negative space for text",
+              "Foreground elements framing the subject"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lighting",
+        "label": "Lighting",
+        "order": 6,
+        "customLabel": "Custom lighting (optional)",
+        "customPlaceholder": "",
+        "groups": [
+          {
+            "id": "naturalLight",
+            "label": "Natural light",
+            "multi": true,
+            "more": false,
+            "options": [
+              "Golden hour light",
+              "Soft window light",
+              "Overcast soft light",
+              "Harsh midday sun",
+              "Backlit sunlight",
+              "Dappled light through trees",
+              "Blue hour light",
+              "Moonlight"
+            ],
+            "max": 2
+          },
+          {
+            "id": "studioLight",
+            "label": "Studio light",
+            "multi": true,
+            "more": false,
+            "options": [
+              "Softbox key light",
+              "Rembrandt lighting",
+              "Butterfly lighting",
+              "Split lighting",
+              "Rim light",
+              "Hard light",
+              "High key lighting",
+              "Low key lighting",
+              "Three-point lighting",
+              "Ring light"
+            ],
+            "max": 2
+          },
+          {
+            "id": "stylizedLight",
+            "label": "Stylized / practical",
+            "multi": true,
+            "more": false,
+            "options": [
+              "Neon glow",
+              "Candlelight",
+              "Firelight",
+              "Practical lamps in frame",
+              "Volumetric light rays",
+              "Light through blinds",
+              "Teal and orange colored gels",
+              "Silhouette",
+              "Lens flare"
+            ],
+            "max": 2
+          }
+        ]
+      },
+      {
+        "id": "mood",
+        "label": "Mood / Color Palette",
+        "order": 7,
+        "customLabel": "Custom mood or colors (optional)",
+        "customPlaceholder": "e.g. brand colors black and gold",
+        "groups": [
+          {
+            "id": "mood",
+            "label": "Mood",
+            "multi": true,
+            "more": false,
+            "options": [
+              "Moody",
+              "Cinematic",
+              "Warm and nostalgic",
+              "Bright and cheerful",
+              "Calm and peaceful",
+              "Dramatic",
+              "Mysterious",
+              "Energetic",
+              "Luxurious",
+              "Gritty",
+              "Dreamy",
+              "Epic",
+              "Cozy",
+              "Minimal and clean"
+            ],
+            "max": 2
+          },
+          {
+            "id": "palette",
+            "label": "Color palette",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Teal and orange",
+              "Warm earth tones",
+              "Cool blues",
+              "Desaturated, muted colors",
+              "High contrast",
+              "Pastel colors",
+              "Monochrome",
+              "Black and white",
+              "Vibrant, saturated colors",
+              "Neon pink and blue",
+              "Golden tones",
+              "Sepia"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "camera",
+        "label": "Camera Details",
+        "order": 8,
+        "showWhen": {
+          "group": "styleGroup",
+          "in": [
+            "photography"
+          ]
+        },
+        "customLabel": "Custom camera details (optional)",
+        "customPlaceholder": "",
+        "groups": [
+          {
+            "id": "lens",
+            "label": "Lens",
+            "multi": false,
+            "more": false,
+            "options": [
+              "14mm ultra-wide lens",
+              "24mm wide lens",
+              "35mm lens",
+              "50mm lens",
+              "85mm portrait lens",
+              "135mm telephoto lens",
+              "Macro lens",
+              "Fisheye lens",
+              "Anamorphic lens"
+            ]
+          },
+          {
+            "id": "dof",
+            "label": "Depth of field",
+            "multi": false,
+            "more": false,
+            "options": [
+              "Shallow depth of field (blurred background)",
+              "Medium depth of field",
+              "Deep depth of field (everything sharp)",
+              "Creamy bokeh"
+            ]
+          },
+          {
+            "id": "filmLook",
+            "label": "Film look / texture",
+            "multi": true,
+            "more": false,
+            "options": [
+              "Film grain",
+              "Kodak Portra film look",
+              "Cinestill 800T look",
+              "Clean digital",
+              "Sharp and detailed",
+              "Soft haze, diffusion filter",
+              "Motion blur",
+              "Long exposure",
+              "Vignette",
+              "Shot on Sony FX3"
+            ],
+            "max": 3
+          }
+        ]
+      },
+      {
+        "id": "format",
+        "label": "Format",
+        "order": 9,
+        "customLabel": "Text to put in the image (optional)",
+        "customPlaceholder": "e.g. \"STOP SCROLLING\"",
+        "groups": [
+          {
+            "id": "aspectRatio",
+            "label": "Aspect ratio",
+            "multi": false,
+            "more": false,
+            "options": [
+              "16:9 (YouTube thumbnail / widescreen)",
+              "9:16 (Reel / TikTok / Story)",
+              "1:1 (square post)",
+              "4:5 (Instagram portrait post)",
+              "3:2 (classic photo)",
+              "2:3 (portrait print)",
+              "21:9 (cinematic ultrawide)",
+              "4:3 (standard)"
+            ]
+          },
+          {
+            "id": "textInImage",
+            "label": "Text in image",
+            "multi": false,
+            "more": false,
+            "options": [
+              "No text",
+              "Title text",
+              "Caption text",
+              "Sign or label in the scene"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "exclusions",
+        "label": "Exclusions",
+        "order": 10,
+        "customLabel": "Anything else to leave out (optional)",
+        "customPlaceholder": "",
+        "groups": [
+          {
+            "id": "exclude",
+            "label": "Leave out",
+            "multi": true,
+            "more": false,
+            "options": [
+              "No text",
+              "No watermark",
+              "No logos",
+              "No extra people",
+              "No distorted hands or extra fingers",
+              "No blur",
+              "No frames or borders",
+              "No cartoon style",
+              "No oversaturation",
+              "No cluttered background"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "edit": {
+    "editTypes": [
+      {
+        "id": "remove",
+        "label": "Remove",
+        "fields": {
+          "target": {
+            "label": "What to remove",
+            "placeholder": "e.g. the trash can on the left"
+          }
+        },
+        "integrationDefault": "Fill the empty space so it matches the surrounding background."
+      },
+      {
+        "id": "replace",
+        "label": "Replace",
+        "fields": {
+          "target": {
+            "label": "What to replace",
+            "placeholder": "e.g. the grey couch"
+          },
+          "change": {
+            "label": "Replace it with",
+            "placeholder": "e.g. a red leather armchair"
+          },
+          "details": {
+            "label": "Details (color, material, size, position)",
+            "placeholder": ""
+          }
+        },
+        "integrationDefault": "Match the existing lighting, shadows and perspective."
+      },
+      {
+        "id": "add",
+        "label": "Add",
+        "fields": {
+          "change": {
+            "label": "What to add",
+            "placeholder": "e.g. a steaming coffee cup"
+          },
+          "target": {
+            "label": "Where it goes",
+            "placeholder": "e.g. on the desk, to the right of the laptop"
+          },
+          "details": {
+            "label": "Details (color, material, size)",
+            "placeholder": ""
+          }
+        },
+        "integrationDefault": "Match the existing lighting, shadows and perspective."
+      },
+      {
+        "id": "background",
+        "label": "Change background",
+        "fields": {
+          "target": {
+            "label": "The subject to keep",
+            "placeholder": "e.g. the woman in the white shirt"
+          },
+          "change": {
+            "label": "New background",
+            "placeholder": "Pick a location or describe it",
+            "pickFrom": "location"
+          },
+          "details": {
+            "label": "Time of day, weather, details",
+            "placeholder": "",
+            "pickFrom": "timeOfDay"
+          }
+        },
+        "integrationDefault": "Relight the subject so it matches the new background."
+      },
+      {
+        "id": "restyle",
+        "label": "Restyle",
+        "fields": {
+          "target": {
+            "label": "What to restyle",
+            "placeholder": "the whole image",
+            "default": "the whole image"
+          },
+          "change": {
+            "label": "New style",
+            "placeholder": "Pick a style or describe it",
+            "pickFrom": "style"
+          },
+          "strength": {
+            "label": "Strength",
+            "options": [
+              "subtle",
+              "medium",
+              "full transformation"
+            ]
+          }
+        },
+        "integrationDefault": "Keep the original composition and shapes."
+      },
+      {
+        "id": "relight",
+        "label": "Relight",
+        "fields": {
+          "target": {
+            "label": "What to relight",
+            "placeholder": "the whole image",
+            "default": "the whole image"
+          },
+          "change": {
+            "label": "New lighting",
+            "placeholder": "Pick lighting or describe it",
+            "pickFrom": "lighting"
+          },
+          "details": {
+            "label": "Mood / color palette",
+            "placeholder": "",
+            "pickFrom": "mood"
+          }
+        },
+        "integrationDefault": "Keep skin tones natural."
+      },
+      {
+        "id": "retouch",
+        "label": "Retouch person",
+        "fields": {
+          "target": {
+            "label": "Who to retouch",
+            "placeholder": "e.g. the man in the centre"
+          },
+          "change": {
+            "label": "Touch-ups",
+            "options": [
+              "smooth skin",
+              "remove blemishes",
+              "brighten eyes",
+              "whiten teeth",
+              "tidy stray hairs",
+              "reduce under-eye shadows"
+            ],
+            "multi": true
+          },
+          "strength": {
+            "label": "Strength",
+            "options": [
+              "subtle",
+              "natural",
+              "heavy"
+            ]
+          }
+        },
+        "integrationDefault": "Keep natural skin texture."
+      },
+      {
+        "id": "expand",
+        "label": "Expand frame",
+        "fields": {
+          "target": {
+            "label": "Which edges",
+            "options": [
+              "on all sides",
+              "at the top",
+              "at the bottom",
+              "on the left",
+              "on the right",
+              "on the left and right"
+            ]
+          },
+          "change": {
+            "label": "Fill the new space with",
+            "placeholder": "e.g. more of the city street"
+          },
+          "format": {
+            "label": "New aspect ratio",
+            "pickFrom": "aspectRatio"
+          }
+        },
+        "integrationDefault": "Continue the scene seamlessly."
+      },
+      {
+        "id": "text",
+        "label": "Change text",
+        "fields": {
+          "target": {
+            "label": "Existing text",
+            "placeholder": "e.g. \"OPEN\" on the shop sign"
+          },
+          "change": {
+            "label": "New text",
+            "placeholder": "e.g. \"WOLF CREATIVE\""
+          },
+          "details": {
+            "label": "Font style, color, size",
+            "placeholder": ""
+          }
+        },
+        "integrationDefault": "Match the original font, perspective and texture."
+      }
+    ],
+    "preserve": {
+      "options": [
+        "the person's face",
+        "their pose",
+        "their clothing",
+        "the composition",
+        "the framing",
+        "the colors",
+        "the background"
+      ],
+      "defaultOn": [
+        "the person's face",
+        "their pose",
+        "their clothing",
+        "the composition",
+        "the framing"
+      ]
+    }
+  },
+  "presets": [
+    {
+      "name": "YouTube Thumbnail Reaction",
+      "mode": "create",
+      "selections": {
+        "subjectType": [
+          "Person"
+        ],
+        "gender": [
+          "Man"
+        ],
+        "age": [
+          "Adult (30s)"
+        ],
+        "expression": [
+          "Shocked (thumbnail-style)"
+        ],
+        "orientation": [
+          "Facing the camera"
+        ],
+        "gaze": [
+          "Looking into the camera"
+        ],
+        "location": [
+          "Studio"
+        ],
+        "backgroundFocus": [
+          "Softly blurred"
+        ],
+        "photography": [
+          "Cinematic photograph"
+        ],
+        "shotType": [
+          "Medium close-up"
+        ],
+        "placement": [
+          "Rule of thirds, subject on the left"
+        ],
+        "studioLight": [
+          "Softbox key light",
+          "Rim light"
+        ],
+        "palette": [
+          "High contrast"
+        ],
+        "dof": [
+          "Shallow depth of field (blurred background)"
+        ],
+        "aspectRatio": [
+          "16:9 (YouTube thumbnail / widescreen)"
+        ],
+        "exclude": [
+          "No text",
+          "No watermark",
+          "No distorted hands or extra fingers"
+        ]
+      },
+      "custom": {
+        "subject": "a YouTuber with short dark hair"
+      }
+    },
+    {
+      "name": "Cinematic Portrait",
+      "mode": "create",
+      "selections": {
+        "subjectType": [
+          "Person"
+        ],
+        "orientation": [
+          "3/4 turn"
+        ],
+        "gaze": [
+          "Looking off camera left"
+        ],
+        "expression": [
+          "Thoughtful"
+        ],
+        "timeOfDay": [
+          "Golden hour"
+        ],
+        "photography": [
+          "Cinematic photograph"
+        ],
+        "shotType": [
+          "Close-up"
+        ],
+        "naturalLight": [
+          "Backlit sunlight"
+        ],
+        "mood": [
+          "Moody"
+        ],
+        "palette": [
+          "Teal and orange"
+        ],
+        "lens": [
+          "85mm portrait lens"
+        ],
+        "dof": [
+          "Shallow depth of field (blurred background)"
+        ],
+        "filmLook": [
+          "Film grain"
+        ],
+        "aspectRatio": [
+          "16:9 (YouTube thumbnail / widescreen)"
+        ],
+        "exclude": [
+          "No text",
+          "No watermark"
+        ]
+      },
+      "custom": {
+        "subject": "a woman in her 30s"
+      }
+    },
+    {
+      "name": "Professional Headshot",
+      "mode": "create",
+      "selections": {
+        "subjectType": [
+          "Person"
+        ],
+        "clothing": [
+          "Blazer, smart casual"
+        ],
+        "orientation": [
+          "3/4 turn"
+        ],
+        "gaze": [
+          "Looking into the camera"
+        ],
+        "expression": [
+          "Confident, slight smile"
+        ],
+        "location": [
+          "Studio"
+        ],
+        "backgroundDetails": [
+          "Gradient backdrop"
+        ],
+        "photography": [
+          "Portrait photography"
+        ],
+        "shotType": [
+          "Medium close-up"
+        ],
+        "cameraAngle": [
+          "Eye level"
+        ],
+        "studioLight": [
+          "Softbox key light"
+        ],
+        "mood": [
+          "Minimal and clean"
+        ],
+        "lens": [
+          "85mm portrait lens"
+        ],
+        "aspectRatio": [
+          "4:5 (Instagram portrait post)"
+        ],
+        "exclude": [
+          "No text",
+          "No watermark"
+        ]
+      },
+      "custom": {
+        "subject": "a business professional"
+      }
+    },
+    {
+      "name": "Product Hero Shot",
+      "mode": "create",
+      "selections": {
+        "subjectType": [
+          "Product"
+        ],
+        "location": [
+          "Studio"
+        ],
+        "backgroundDetails": [
+          "Colored backdrop"
+        ],
+        "photography": [
+          "Product photography"
+        ],
+        "shotType": [
+          "Close-up"
+        ],
+        "cameraAngle": [
+          "Low angle"
+        ],
+        "placement": [
+          "Centered"
+        ],
+        "studioLight": [
+          "Softbox key light",
+          "Rim light"
+        ],
+        "mood": [
+          "Luxurious"
+        ],
+        "dof": [
+          "Shallow depth of field (blurred background)"
+        ],
+        "filmLook": [
+          "Sharp and detailed"
+        ],
+        "aspectRatio": [
+          "1:1 (square post)"
+        ],
+        "exclude": [
+          "No text",
+          "No logos",
+          "No watermark"
+        ]
+      },
+      "custom": {
+        "subject": "a matte black water bottle"
+      }
+    },
+    {
+      "name": "Moody Landscape Wallpaper",
+      "mode": "create",
+      "selections": {
+        "subjectType": [
+          "Landscape"
+        ],
+        "location": [
+          "Mountain peak"
+        ],
+        "timeOfDay": [
+          "Blue hour"
+        ],
+        "weatherSeason": [
+          "Fog / mist"
+        ],
+        "photography": [
+          "Cinematic photograph"
+        ],
+        "shotType": [
+          "Extreme wide shot"
+        ],
+        "naturalLight": [
+          "Blue hour light"
+        ],
+        "mood": [
+          "Moody",
+          "Epic"
+        ],
+        "palette": [
+          "Cool blues"
+        ],
+        "lens": [
+          "24mm wide lens"
+        ],
+        "dof": [
+          "Deep depth of field (everything sharp)"
+        ],
+        "aspectRatio": [
+          "16:9 (YouTube thumbnail / widescreen)"
+        ],
+        "exclude": [
+          "No text",
+          "No watermark",
+          "No extra people"
+        ]
+      },
+      "custom": {
+        "subject": "a rugged mountain range"
+      }
+    },
+    {
+      "name": "Podcast Studio Shot",
+      "mode": "create",
+      "selections": {
+        "subjectType": [
+          "Person"
+        ],
+        "position": [
+          "Sitting"
+        ],
+        "interaction": [
+          "Behind a podcast mic"
+        ],
+        "armsHands": [
+          "Talking with hands"
+        ],
+        "expression": [
+          "Big genuine smile"
+        ],
+        "location": [
+          "Podcast studio"
+        ],
+        "backgroundDetails": [
+          "Practical lights",
+          "Exposed brick"
+        ],
+        "backgroundFocus": [
+          "Softly blurred"
+        ],
+        "photography": [
+          "Cinematic photograph"
+        ],
+        "shotType": [
+          "Medium shot (waist up)"
+        ],
+        "stylizedLight": [
+          "Practical lamps in frame"
+        ],
+        "mood": [
+          "Cozy"
+        ],
+        "lens": [
+          "35mm lens"
+        ],
+        "aspectRatio": [
+          "16:9 (YouTube thumbnail / widescreen)"
+        ],
+        "exclude": [
+          "No text",
+          "No watermark",
+          "No logos"
+        ]
+      },
+      "custom": {
+        "subject": "a podcast host"
+      }
+    },
+    {
+      "name": "Flat Vector Illustration",
+      "mode": "create",
+      "selections": {
+        "subjectType": [
+          "Object"
+        ],
+        "art": [
+          "Flat vector illustration"
+        ],
+        "placement": [
+          "Centered"
+        ],
+        "mood": [
+          "Minimal and clean"
+        ],
+        "palette": [
+          "Pastel colors"
+        ],
+        "aspectRatio": [
+          "1:1 (square post)"
+        ],
+        "exclude": [
+          "No text",
+          "No watermark"
+        ]
+      },
+      "custom": {
+        "subject": "a laptop surrounded by floating content icons"
+      }
+    },
+    {
+      "name": "Remove Distracting Object",
+      "mode": "edit",
+      "editType": "remove",
+      "fields": {
+        "target": "the object to remove"
+      },
+      "preserve": [
+        "the person's face",
+        "their pose",
+        "the composition",
+        "the framing",
+        "the colors"
+      ]
+    },
+    {
+      "name": "Clean Studio Background",
+      "mode": "edit",
+      "editType": "background",
+      "fields": {
+        "target": "the person",
+        "change": "a plain dark grey studio backdrop",
+        "details": "soft gradient, subtle vignette"
+      },
+      "preserve": [
+        "the person's face",
+        "their pose",
+        "their clothing",
+        "the framing"
+      ]
+    },
+    {
+      "name": "Natural Retouch",
+      "mode": "edit",
+      "editType": "retouch",
+      "fields": {
+        "target": "the person",
+        "change": [
+          "remove blemishes",
+          "reduce under-eye shadows",
+          "tidy stray hairs"
+        ],
+        "strength": "natural"
+      },
+      "preserve": [
+        "the person's face",
+        "their pose",
+        "their clothing",
+        "the composition",
+        "the framing",
+        "the colors",
+        "the background"
+      ]
+    }
+  ]
+}
