@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wolf Prompt Builder
 
-## Getting Started
+Internal Wolf Creative tool for building AI image prompts by clicking through options, plus a library of pre-made and saved prompts. Runs locally at **http://localhost:3014**.
 
-First, run the development server:
+## Start, stop, restart (pm2 only, never `npm run dev`)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| What | Command |
+| --- | --- |
+| First start | `npm run build && pm2 start ecosystem.config.js && pm2 save` |
+| After ANY code or options change | `npm run build && pm2 restart wolf-prompts` |
+| See logs | `pm2 logs wolf-prompts --lines 50` |
+| Stop | `pm2 stop wolf-prompts` |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Adding or changing options
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every option lives in `src/data/image-options.json`. Edit it, then run `npm run build && pm2 restart wolf-prompts`. No code changes needed.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+New presets go in the `presets` array. Presets are loaded into the database the first time it is created, so to add one to an existing database, ask Claude Code to insert it.
 
-## Learn More
+## Checking the prompt wording
 
-To learn more about Next.js, take a look at the following resources:
+`npx tsx scripts/check-assembly.ts` prints all 10 presets as assembled prompts.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Your saved prompts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Saved prompts live in `data/prompts.db`. Deleting that file wipes them (the 10 presets are re-created automatically).

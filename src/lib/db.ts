@@ -60,12 +60,15 @@ function seedPresets(db: Database.Database) {
     });
     tx();
   }
-  // Fill in prompt text for any preset that doesn't have it yet.
-  const empty = db
-    .prepare("SELECT id, state_json FROM prompts WHERE source = 'preset' AND prompt_text = ''")
-    .all() as { id: number; state_json: string }[];
+  // Presets are read-only, so keep their text in step with the assembly rules on every start.
+  const rows = db
+    .prepare("SELECT id, state_json, prompt_text FROM prompts WHERE source = 'preset'")
+    .all() as { id: number; state_json: string; prompt_text: string }[];
   const upd = db.prepare("UPDATE prompts SET prompt_text = ? WHERE id = ?");
-  for (const r of empty) upd.run(assemble(JSON.parse(r.state_json)), r.id);
+  for (const r of rows) {
+    const text = assemble(JSON.parse(r.state_json));
+    if (text !== r.prompt_text) upd.run(text, r.id);
+  }
 }
 
 export function getDb(): Database.Database {
