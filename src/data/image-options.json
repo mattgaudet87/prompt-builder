@@ -1489,7 +1489,7 @@
       "mode": "edit",
       "editType": "remove",
       "fields": {
-        "target": "the object to remove"
+        "target": "the distracting object"
       },
       "preserve": [
         "the person's face",

@@ -236,9 +236,13 @@ export function assembleEdit(state: BuilderState): string {
     case "add":
       if (change) main = `Add ${change}${target ? " " + target : ""}.`;
       break;
-    case "background":
-      if (change) main = `Replace the background${target ? ` behind ${target}` : ""} with ${change}.`;
+    case "background": {
+      // A picked location ("Rooftop terrace") needs an article; typed text is used as typed.
+      const picked = ALL_OPTIONS.has(clean(f.change as string));
+      const where = picked ? `${article(change)} ${change}` : change;
+      if (change) main = `Replace the background${target ? ` behind ${target}` : ""} with ${where}.`;
       break;
+    }
     case "restyle":
       if (change) main = `Restyle ${target || "the whole image"} as ${change}${strength ? `, with a ${strength} change` : ""}.`;
       break;
