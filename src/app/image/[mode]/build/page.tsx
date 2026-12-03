@@ -16,7 +16,7 @@ export default async function BuildPage({
   const { mode } = await params;
   if (mode !== "create" && mode !== "edit") notFound();
   const id = Number((await searchParams).id);
-  const rec = Number.isInteger(id) && id > 0 ? getPrompt(id) : undefined;
+  const rec = Number.isInteger(id) && id > 0 ? await getPrompt(id) : undefined;
 
   let initial: InitialPrompt | undefined;
   if (rec && rec.mode === mode) {

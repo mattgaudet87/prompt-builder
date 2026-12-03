@@ -24,7 +24,7 @@ export default async function ModePage({
   const tab = TABS.find((t) => t.id === requested)?.id ?? "foryou";
   const title = mode === "create" ? "Create something new" : "Edit an existing image";
 
-  const prompts = tab === "foryou" ? listPrompts({ mode, source: "preset" }) : tab === "saved" ? listPrompts({ mode, source: "user" }) : [];
+  const prompts = tab === "foryou" ? await listPrompts({ mode, source: "preset" }) : tab === "saved" ? await listPrompts({ mode, source: "user" }) : [];
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">

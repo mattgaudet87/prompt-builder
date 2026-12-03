@@ -13,7 +13,7 @@ const FILTERS = [
 export default async function SavedPage({ searchParams }: { searchParams: Promise<{ mode?: string }> }) {
   const m = (await searchParams).mode;
   const mode = m === "create" || m === "edit" ? m : "all";
-  const prompts = listPrompts({ source: "user", mode: mode === "all" ? undefined : mode });
+  const prompts = await listPrompts({ source: "user", mode: mode === "all" ? undefined : mode });
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <h1 className="mb-6 text-3xl font-semibold">⭐️ My Saved Prompts</h1>
