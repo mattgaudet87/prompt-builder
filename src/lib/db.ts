@@ -1,5 +1,5 @@
 // Two storage back-ends behind one async API:
-//  - DATABASE_URL set (Vercel): hosted Postgres (Neon)
+//  - TURSO_DATABASE_URL set (Vercel): hosted Turso (libSQL)
 //  - otherwise (local pm2): SQLite file at data/prompts.db
 import fs from "fs";
 import path from "path";
@@ -13,7 +13,7 @@ type Patch = { name?: string; state?: unknown; prompt_text?: string; favorite?: 
 type Preset = ImageOptions["presets"][number];
 
 const PRESETS = (options as unknown as ImageOptions).presets;
-const PG_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+const TURSO_URL = process.env.TURSO_DATABASE_URL;
 
 function presetState(p: Preset): BuilderState {
   return p.mode === "edit"
@@ -95,53 +95,72 @@ async function sqliteStore(): Promise<Store> {
   };
 }
 
-/* ---------------- Postgres (hosted) ---------------- */
+/* ---------------- Turso / libSQL (hosted) ---------------- */
 
-async function pgStore(url: string): Promise<Store> {
-  const { neon } = await import("@neondatabase/serverless");
-  const sql = neon(url);
-  const q = (text: string, params: unknown[] = []) => sql.query(text, params) as unknown as Promise<PromptRecord[]>;
+const toRecord = (r: Record<string, unknown>): PromptRecord => ({
+  id: Number(r.id),
+  name: String(r.name),
+  category: "image",
+  mode: r.mode as Mode,
+  source: r.source as "preset" | "user",
+  state_json: String(r.state_json),
+  prompt_text: String(r.prompt_text),
+  favorite: Number(r.favorite) ? 1 : 0,
+  created_at: String(r.created_at),
+  updated_at: String(r.updated_at),
+});
 
-  await q(`CREATE TABLE IF NOT EXISTS prompts (
-    id SERIAL PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL DEFAULT 'image',
+async function tursoStore(url: string, authToken?: string): Promise<Store> {
+  const { createClient } = await import("@libsql/client");
+  const client = createClient({ url, authToken });
+  const q = async (sql: string, args: (string | number)[] = []) =>
+    (await client.execute({ sql, args })).rows.map((r) => toRecord(r as unknown as Record<string, unknown>));
+
+  await client.execute(`CREATE TABLE IF NOT EXISTS prompts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, category TEXT NOT NULL DEFAULT 'image',
     mode TEXT NOT NULL, source TEXT NOT NULL, state_json TEXT NOT NULL, prompt_text TEXT NOT NULL DEFAULT '',
     favorite INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, updated_at TEXT NOT NULL)`);
 
+  // Presets: the JSON file is the source of truth. Insert missing, refresh changed.
   const now = new Date().toISOString();
-  const rows = await q("SELECT id, name, state_json, prompt_text FROM prompts WHERE source='preset'");
-  const existing = new Map(rows.map((r) => [r.name, r]));
+  const existing = new Map((await q("SELECT * FROM prompts WHERE source='preset'")).map((r) => [r.name, r]));
   for (const p of PRESETS) {
     const st = presetState(p), sj = JSON.stringify(st), text = assemble(st), row = existing.get(p.name);
     if (!row)
-      await q(`INSERT INTO prompts (name, category, mode, source, state_json, prompt_text, favorite, created_at, updated_at) VALUES ($1,'image',$2,'preset',$3,$4,0,$5,$5)`, [p.name, p.mode, sj, text, now]);
+      await client.execute({
+        sql: `INSERT INTO prompts (name, category, mode, source, state_json, prompt_text, favorite, created_at, updated_at) VALUES (?, 'image', ?, 'preset', ?, ?, 0, ?, ?)`,
+        args: [p.name, p.mode, sj, text, now, now],
+      });
     else if (row.state_json !== sj || row.prompt_text !== text)
-      await q("UPDATE prompts SET state_json=$1, prompt_text=$2, updated_at=$3 WHERE id=$4", [sj, text, now, row.id]);
+      await client.execute({ sql: "UPDATE prompts SET state_json=?, prompt_text=?, updated_at=? WHERE id=?", args: [sj, text, now, row.id] });
   }
 
+  const get = async (id: number) => (await q("SELECT * FROM prompts WHERE id = ?", [id]))[0];
   return {
     async list(f) {
       const { where, args } = cleanFilter(f);
-      let i = 0;
-      const w = where.map((c) => c.replace("?", `$${++i}`));
-      return q(`SELECT * FROM prompts ${w.length ? "WHERE " + w.join(" AND ") : ""} ORDER BY ${orderBy(f)}`, args);
+      return q(`SELECT * FROM prompts ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY ${orderBy(f)}`, args);
     },
-    async get(id) { return (await q("SELECT * FROM prompts WHERE id = $1", [id]))[0]; },
+    get,
     async create(p) {
       const t = new Date().toISOString();
-      return (await q(`INSERT INTO prompts (name, category, mode, source, state_json, prompt_text, favorite, created_at, updated_at) VALUES ($1,'image',$2,'user',$3,$4,0,$5,$5) RETURNING *`, [p.name, p.mode, JSON.stringify(p.state), p.prompt_text, t]))[0];
+      const r = await client.execute({
+        sql: `INSERT INTO prompts (name, category, mode, source, state_json, prompt_text, favorite, created_at, updated_at) VALUES (?, 'image', ?, 'user', ?, ?, 0, ?, ?)`,
+        args: [p.name, p.mode, JSON.stringify(p.state), p.prompt_text, t, t],
+      });
+      return (await get(Number(r.lastInsertRowid)))!;
     },
     async update(id, p) {
-      const sets: string[] = [], args: unknown[] = [];
-      const add = (col: string, v: unknown) => { args.push(v); sets.push(`${col} = $${args.length}`); };
-      if (p.name !== undefined) add("name", p.name);
-      if (p.state !== undefined) add("state_json", JSON.stringify(p.state));
-      if (p.prompt_text !== undefined) add("prompt_text", p.prompt_text);
-      if (p.favorite !== undefined) add("favorite", p.favorite ? 1 : 0);
-      add("updated_at", new Date().toISOString());
-      args.push(id);
-      return (await q(`UPDATE prompts SET ${sets.join(", ")} WHERE id = $${args.length} RETURNING *`, args))[0];
+      const sets: string[] = [], args: (string | number)[] = [];
+      if (p.name !== undefined) { sets.push("name = ?"); args.push(p.name); }
+      if (p.state !== undefined) { sets.push("state_json = ?"); args.push(JSON.stringify(p.state)); }
+      if (p.prompt_text !== undefined) { sets.push("prompt_text = ?"); args.push(p.prompt_text); }
+      if (p.favorite !== undefined) { sets.push("favorite = ?"); args.push(p.favorite ? 1 : 0); }
+      sets.push("updated_at = ?"); args.push(new Date().toISOString());
+      await client.execute({ sql: `UPDATE prompts SET ${sets.join(", ")} WHERE id = ?`, args: [...args, id] });
+      return get(id);
     },
-    async remove(id) { await q("DELETE FROM prompts WHERE id = $1", [id]); },
+    async remove(id) { await client.execute({ sql: "DELETE FROM prompts WHERE id = ?", args: [id] }); },
   };
 }
 
@@ -150,7 +169,7 @@ async function pgStore(url: string): Promise<Store> {
 const g = globalThis as unknown as { __wolfStore?: Promise<Store> };
 function store(): Promise<Store> {
   if (!g.__wolfStore) {
-    g.__wolfStore = (PG_URL ? pgStore(PG_URL) : sqliteStore()).catch((e) => {
+    g.__wolfStore = (TURSO_URL ? tursoStore(TURSO_URL, process.env.TURSO_AUTH_TOKEN) : sqliteStore()).catch((e) => {
       g.__wolfStore = undefined; // retry on next request
       throw e;
     });
